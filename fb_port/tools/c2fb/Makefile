@@ -12,8 +12,9 @@ CANDIDATE_DIR ?= build/candidates
 SQLITE_EXPR_CANDIDATE_DIR ?= $(CANDIDATE_DIR)/sqlite-expr-source-unit
 SQLITE_EXPR_UNIT_MANIFEST ?= profiles/sqlite-expr-source-unit-linux-x86_64-units.json
 THREADSAFE ?= 1
-FB_SOURCE_DIR ?= ../../fb_src
-SQLITE_SOURCE_DIR ?= ../..
+# Only SQLite targets need the companion checkout.
+SQLITE_SOURCE_DIR ?= $(shell $(PYTHON) c2fb_sqlite_paths.py)
+FB_SOURCE_DIR ?= $(SQLITE_SOURCE_DIR)/fb_src
 FBC_SOURCE_DIR ?=
 FBFROG_TESTS ?=
 
